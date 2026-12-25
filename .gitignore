@@ -1,0 +1,6 @@
+.DS_Store
+xcuserdata/
+*.profraw
+build/
+Matchbook Test.mobileconfig
+matchbook-key.txt
