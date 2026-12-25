@@ -46,6 +46,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         if !UserDefaults.standard.bool(forKey: "hasWelcomed") { welcome.show() }
     }
 
+    func application(_ application: NSApplication, open urls: [URL]) {
+        for url in urls {
+            if url.host() == "settings" { model?.go(.settings); bar?.open() } else { model?.answerDroppy(url) }
+        }
+    }
+
     func applicationWillTerminate(_ notification: Notification) { model?.stop() }
 
     func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {

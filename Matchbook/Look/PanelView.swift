@@ -221,6 +221,10 @@ private struct SettingsPage: View {
                     }
                     line
                     row("Save to iCloud Drive", model.phoneNote) { flip("Save to iCloud Drive", $model.savesForPhone) }
+                    if Droppy.isInstalled {
+                        line
+                        row("Show in Droppy", "Lets the Matchbook droplet put these numbers in your notch.") { flip("Show in Droppy", $model.showsInDroppy) }
+                    }
                 }
                 .block()
                 VStack(spacing: 0) {

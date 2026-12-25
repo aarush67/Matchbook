@@ -285,4 +285,20 @@ struct MatchbookTests {
         let text = try String(contentsOf: drive.appending(path: "Matchbook/Matchbook.txt"), encoding: .utf8)
         #expect(text.hasPrefix("Siri AI: 14 of 20 left\nApple’s cloud in apps: 1 of 2 left\n\nSaved "))
     }
+
+    @Test func onlyAnswersItsOwnDroplet() {
+        let mac = Feature(kind: .siri, left: 14, limit: 20, back: now.addingTimeInterval(3600))
+        func ask(_ callback: String, id: String = "A-1", on: Bool = true) -> String? {
+            var url = URLComponents(string: "matchbook://left")!
+            url.queryItems = [URLQueryItem(name: "requestId", value: id), URLQueryItem(name: "callback", value: callback)]
+            return Droppy.answer(url.url!, isOn: on, mac: mac, isDaily: true, hasPhone: false, phone: nil, now: now)?.absoluteString
+        }
+        let good = "droppy://droplet/matchbook/left"
+        #expect(ask(good) == good + "?requestId=A-1&mac=14&macLimit=20&macEnds=1800003600&macDaily=1&hasPhone=0")
+        #expect(ask(good, on: false) == good + "?requestId=A-1&off=1")
+        #expect(ask("droppy-playground://droplet/matchbook/left") != nil)
+        for bad in ["https://example.com/matchbook/left", "droppy://droplet/other/left", "droppy://droplet/matchbook/left?x=1", "droppy://a@droplet/matchbook/left", "file:///matchbook/left", ""] { #expect(ask(bad) == nil) }
+        #expect(ask(good, id: "a&b") == nil)
+        #expect(ask(good, id: "") == nil)
+    }
 }

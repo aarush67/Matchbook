@@ -16,6 +16,8 @@ final class Model: ObservableObject {
     @Published var showsNumber: Bool { didSet { store.set(showsNumber, forKey: "showsNumber") } }
     @Published var warns: Bool { didSet { store.set(warns, forKey: "warns"); if warns, !oldValue { askToNotify() } } }
     @Published var savesForPhone: Bool { didSet { store.set(savesForPhone, forKey: "savesForPhone"); if savesForPhone { saveForPhone() } else { phoneProblem = nil } } }
+    /// The Matchbook droplet in Droppy may ask for the numbers.
+    @Published var showsInDroppy: Bool { didSet { store.set(showsInDroppy, forKey: "showsInDroppy") } }
     @Published var opensAtLogin: Bool {
         didSet {
             guard opensAtLogin != oldValue, opensAtLogin != (SMAppService.mainApp.status == .enabled) else { return }
@@ -58,6 +60,7 @@ final class Model: ObservableObject {
         showsNumber = store.bool(forKey: "showsNumber")
         warns = store.bool(forKey: "warns")
         savesForPhone = store.bool(forKey: "savesForPhone")
+        showsInDroppy = store.bool(forKey: "showsInDroppy")
         opensAtLogin = SMAppService.mainApp.status == .enabled
         phone = store.data(forKey: "phone").flatMap { try? JSONDecoder().decode(Phone.self, from: $0) }
         phoneBook = store.data(forKey: "phoneBook").flatMap { try? JSONDecoder().decode(PhoneBook.self, from: $0) }
@@ -160,6 +163,13 @@ final class Model: ObservableObject {
     func opened() {
         if Date().timeIntervalSince(phoneReadAt) > 120 { readPhone() }
         if page == .book, Date().timeIntervalSince(askedAt) > 300 { ask() }
+    }
+
+    func answerDroppy(_ url: URL) {
+        guard let answer = Droppy.answer(url, isOn: showsInDroppy, mac: shown, isDaily: reading.isDaily, hasPhone: phone != nil, phone: phoneBook) else { return }
+        Droppy.send(answer)
+        guard showsInDroppy else { return }
+        if url.query()?.contains("fresh=1") == true { refresh() } else { opened() }
     }
 
     // MARK: Warnings

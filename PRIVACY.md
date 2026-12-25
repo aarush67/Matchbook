@@ -17,6 +17,8 @@ On your Mac: your settings, which iPhone you picked, the last number it read fro
 
 If you turn on "Save to iCloud Drive", it also saves a small text file with your numbers and your iPhone's name in your own iCloud Drive. It's off unless you turn it on.
 
+If you turn on "Show in Droppy", Matchbook gives your numbers to its droplet in the Droppy app on the same Mac when it asks. It doesn't send your iPhone's name. It's off unless you turn it on.
+
 ## What goes over the internet
 
 About once a day, Matchbook asks GitHub if there's a new version, and downloads it from there if you say yes. It sends no details about you or your Mac beyond what any download does, like your IP address and the version of Matchbook you have. [GitHub's privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement) covers that part. You can turn this off with "Check for updates by itself" in the settings.
