@@ -1,6 +1,6 @@
 <img src="docs/icon.png" width="96" alt="">
 
-# Matchbook
+# Matchbook 
 
 See how many Siri AI requests you have left, on your Mac and your iPhone.
 
